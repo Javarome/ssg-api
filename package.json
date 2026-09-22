@@ -24,7 +24,7 @@
     "prepublishOnly": "npm run build && npm run test"
   },
   "dependencies": {
-    "@javarome/fileutil": "^0.3.7",
+    "@javarome/fileutil": "^0.3.9",
     "char-encoding-detector": "^0.0.9",
     "csv-parser": "^3.2.0",
     "glob": "^11.0.1",
