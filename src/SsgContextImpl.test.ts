@@ -87,6 +87,20 @@ describe("SsgContextImpl", () => {
       const output = context.newOutput("out/style.css")
       expect(output.contents).toBe("body { color: red }")
     })
+
+    test("is UTF-8 by default, whatever the encoding guessed for the source", () => {
+      const context = new SsgContextImpl<MyVars>("fr")
+      Object.assign(context, {file: {name: "index.html", encoding: "latin1", contents: "<p>ASCII only</p>"}})
+      const output = context.newOutput("out/index.html")
+      expect(output.encoding).toBe("utf-8")
+    })
+
+    test("keeps an explicit encoding", () => {
+      const context = new SsgContextImpl<MyVars>("fr")
+      Object.assign(context, {file: {name: "data.csv", encoding: "utf-8", contents: ""}})
+      const output = context.newOutput("out/data.csv", "latin1")
+      expect(output.encoding).toBe("latin1")
+    })
   })
 
   describe("clone", () => {

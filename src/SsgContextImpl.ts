@@ -112,7 +112,7 @@ export class SsgContextImpl<V = any> implements SsgContext<V> {
     return this.file
   }
 
-  newOutput(filePath: string, encoding: BufferEncoding = this._file?.encoding || "utf-8"): FileContents {
+  newOutput(filePath: string, encoding: BufferEncoding = "utf-8"): FileContents {
     let outFile: FileContents
     let lang: FileContentsLang
     try {

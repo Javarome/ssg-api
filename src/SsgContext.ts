@@ -58,11 +58,13 @@ export interface SsgContext<V = any> extends Logger {
   read(filePath: string): FileContents
 
   /**
-   * Reads a file and assign it to the context's `file`.
+   * Creates an output file.
    *
    * @abstract
-   * @param filePath
-   * @param encoding
+   * @param filePath The path of the file to output.
+   * @param encoding The encoding to write the output with. Defaults to UTF-8, whatever the input's encoding: the
+   * input was decoded when read, and its (guessed) encoding says nothing of the output's one (a pure-ASCII input,
+   * guessed as latin1, would otherwise write latin1 bytes of any non-ASCII text added to it, like templates).
    */
   newOutput(filePath: string, encoding?: BufferEncoding): FileContents
 }
