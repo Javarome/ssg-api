@@ -21,7 +21,7 @@ export class CopyStep<C extends SsgContextImpl = SsgContextImpl> implements SsgS
 
   async execute(context: C): Promise<CopyStepResult> {
     try {
-      context.file = new FileContents("toCopy", "utf-8", "", new Date, "en")
+      context.file = new FileContents("toCopy", "utf-8", "", new Date, {lang: "en", variants: []})
       const outDir = path.dirname(this.config.getOutputPath(context))
       const copiedFiles = await copy(outDir, this.config.sourcePatterns, this.config.options)
       const cwd = process.cwd()
