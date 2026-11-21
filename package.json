@@ -2,7 +2,7 @@
   "name": "ssg-api",
   "type": "module",
   "author": "Jérôme Beau <javarome@gmail.com> (https://javarome.com)",
-  "version": "1.18.3",
+  "version": "1.18.4",
   "description": "Static Site Generation TypeScript API",
   "exports": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,7 +27,7 @@
     "@javarome/fileutil": "^0.3.9",
     "char-encoding-detector": "^0.0.9",
     "csv-parser": "^3.2.0",
-    "glob": "^11.0.1",
+    "glob": "^14.0.6",
     "jsdom": "^26.0.0"
   },
   "devDependencies": {
